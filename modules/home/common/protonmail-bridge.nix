@@ -35,6 +35,25 @@
               default = "${config.xdg.configHome}/protonmail-bridge/accounts/${name}/password";
             };
 
+            login = {
+              enable = lib.mkOption {
+                type = lib.types.bool;
+                default = false;
+              };
+
+              passwordFile = lib.mkOption {
+                type = lib.types.nullOr lib.types.path;
+                default = null;
+                description = "File containing the Proton account password.";
+              };
+
+              mailboxPasswordFile = lib.mkOption {
+                type = lib.types.nullOr lib.types.path;
+                default = null;
+                description = "Optional legacy Proton mailbox password.";
+              };
+            };
+
             primary = lib.mkOption {
               type = lib.types.bool;
               default = false;
@@ -77,6 +96,36 @@
         '';
       };
 
+      loginScript = pkgs.writeShellApplication {
+        name = "protonmail-bridge-login";
+
+        runtimeInputs = [
+          cfg.package
+          pkgs.coreutils
+        ];
+
+        text = ''
+          set -eu
+
+          ${lib.concatStringsSep "\n" (
+            lib.mapAttrsToList (_name: account: ''
+              email="${account.address}"
+              password="$(cat "${account.login.passwordFile}")"
+
+              {
+                printf '%s\n' 'login'
+                printf '%s\n' "$email"
+                printf '%s\n' "$password"
+                ${lib.optionalString (account.login.mailboxPasswordFile != null) ''
+                  printf '%s\n' "$(cat "${account.login.mailboxPasswordFile}")"
+                ''}
+                printf '%s\n' 'quit'
+              } | protonmail-bridge -c
+            '') enabledAccounts
+          )}
+        '';
+      };
+
       exportPasswordsScript = pkgs.writeShellApplication {
         name = "protonmail-bridge-export-passwords";
 
@@ -86,6 +135,7 @@
           pkgs.gawk
           pkgs.gnugrep
           pkgs.gnused
+          pkgs.pass
         ];
 
         text = ''
@@ -247,6 +297,19 @@
 
           Install = {
             WantedBy = [ "default.target" ];
+          };
+        };
+
+        systemd.user.services.protonmail-bridge-login = {
+          Unit = {
+            Description = "Login Proton Mail Bridge account via CLI";
+            After = [ "protonmail-bridge.service" ];
+            Wants = [ "protonmail-bridge.service" ];
+          };
+
+          Service = {
+            Type = "oneshot";
+            ExecStart = "${loginScript}/bin/protonmail-bridge-login";
           };
         };
 
