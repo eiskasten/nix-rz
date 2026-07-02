@@ -25,6 +25,9 @@
         pkgs.grim # screenshot functionality
         pkgs.slurp # screenshot functionality
         pkgs.zbar # scan qr-codes
+
+        inputs.self.packages.${pkgs.system}.ocr-screenshot
+
       ];
 
       programs.foot = {
@@ -108,6 +111,7 @@
               "${mod}+Shift+p" = "exec grimshot savecopy area";
               "${mod}+Ctrl+Shift+p" = "exec grimshot savecopy output";
               "${mod}+Ctrl+p" = "exec grimshot savecopy window";
+              "${mod}+Shift+o" = "exec ${pkgs.lib.getExe inputs.self.packages.${pkgs.system}.ocr-screenshot}";
 
               # Scan qr-codes
               "${mod}+q" = ''exec grim -g "$(slurp)" - | zbarimg --quiet --raw - | wl-copy'';
