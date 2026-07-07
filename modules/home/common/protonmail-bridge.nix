@@ -15,6 +15,39 @@
           options = {
             enable = lib.mkEnableOption "Proton Bridge account";
 
+            allMailVisibility = lib.mkOption {
+              type = lib.types.enum [
+                "hide"
+                "show"
+              ];
+              default = "hide";
+              description = "Choose not to list the 'All Mail' folder in your local client.";
+            };
+
+            badEvent = lib.mkOption {
+              type = lib.types.enum [
+                "logout"
+                "synchronize"
+              ];
+              default = "synchronize";
+              description = "Manage actions when bad event error occurs.";
+            };
+
+            cert = lib.mkOption {
+              type = lib.types.nullOr lib.types.path;
+              default = null;
+              description = "Import a TLS certificate to be used by Bridge.";
+            };
+
+            proxy = lib.mkOption {
+              type = lib.types.enum [
+                "allow"
+                "disallow"
+              ];
+              default = "disallow";
+              description = "Allow or disallow bridge to securely connect to proton via a third party when it is being blocked.";
+            };
+
             address = lib.mkOption {
               type = lib.types.str;
               default = name;
@@ -57,6 +90,20 @@
             primary = lib.mkOption {
               type = lib.types.bool;
               default = false;
+            };
+
+            server = {
+              imapPort = lib.mkOption {
+                type = lib.types.port;
+                default = 1143;
+                description = "Port number of IMAP server.";
+              };
+
+              smtpPort = lib.mkOption {
+                type = lib.types.port;
+                default = 1025;
+                description = "Port number of SMTP server.";
+              };
             };
           };
         }
