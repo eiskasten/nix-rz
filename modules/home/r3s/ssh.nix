@@ -16,6 +16,13 @@
           IdentityFile = "~/.ssh/community/github.com";
           IdentitiesOnly = true;
         };
+        "github" = {
+          HostName = "github.com";
+          User = "git";
+          Port = 22;
+          IdentityFile = "~/.ssh/community/github.com";
+          IdentitiesOnly = true;
+        };
         "schubert" = {
           HostName = "schubert.internal";
           User = "richi";
