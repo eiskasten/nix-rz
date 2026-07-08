@@ -122,6 +122,9 @@
         pkgs.p7zip
         pkgs.rar
         pkgs.zip
+
+        # programming languages
+        pkgs.go
       ];
     };
 
