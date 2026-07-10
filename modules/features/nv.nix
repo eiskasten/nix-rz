@@ -165,7 +165,7 @@ let
         };
         format = {
           enable = true;
-          type = [ "prettierd" ];
+          type = [ "prettier" ];
         };
       };
       html = {
