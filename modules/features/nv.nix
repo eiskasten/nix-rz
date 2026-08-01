@@ -66,6 +66,10 @@ let
     autocomplete.nvim-cmp.enable = true;
     comments.comment-nvim.enable = true;
 
+    telescope = {
+      enable = true;
+    };
+
     extraPlugins.nvim-lilypond-suite = {
       package = pkgs.vimUtils.buildVimPlugin {
         pname = "nvim-lilypond-suite";
