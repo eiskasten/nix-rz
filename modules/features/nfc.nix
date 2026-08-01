@@ -3,7 +3,8 @@
   flake.nixosModules.nfcModule =
     { pkgs, ... }:
     {
-      hardware.nfc-nci.enable = true;
+      # todo: find a replacement, does not compile anymore
+      # hardware.nfc-nci.enable = true;
 
       environment.systemPackages = with pkgs; [
         libnfc
