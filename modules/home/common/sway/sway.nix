@@ -5,7 +5,6 @@
       config,
       pkgs,
       lib,
-      inputs,
       ...
     }:
     let
@@ -40,6 +39,8 @@
       services.wl-clip-persist.enable = true;
 
       wayland.windowManager.sway.checkConfig = false; # required since xkb_layout is registered system-wide which home-manager is not aware of ;(
+      home.pointerCursor.enable = true;
+
       wayland.windowManager.sway = {
         enable = true;
         wrapperFeatures.gtk = true;
