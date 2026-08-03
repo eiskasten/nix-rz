@@ -177,7 +177,12 @@ let
       typst = {
         enable = true;
       };
-      terraform.enable = true;
+      terraform = {
+        enable = true;
+        format = {
+          enable = true;
+        };
+      };
       yaml.enable = true;
       json = {
         enable = true;
