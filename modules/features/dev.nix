@@ -42,6 +42,10 @@
         # sops encryption utilities
         age
         sops
+
+        # packing
+        p7zip
+        unzip
       ];
 
       virtualisation.podman.enable = true;
