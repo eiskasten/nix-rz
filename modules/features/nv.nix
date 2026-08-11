@@ -5,6 +5,27 @@
 }:
 let
   vimSettings = pkgs: {
+
+    keymaps = [
+      {
+        key = "<S-l>";
+        mode = "n";
+        action = "<cmd>BufferLineCycleNext<CR>";
+        desc = "Next buffer";
+      }
+      {
+        key = "<S-h>";
+        mode = "n";
+        action = "<cmd>BufferLineCyclePrev<CR>";
+        desc = "Previous buffer";
+      }
+      {
+        key = "<leader>bd";
+        mode = "n";
+        action = "<cmd>bdelete<CR>";
+        desc = "Delete buffer";
+      }
+    ];
     autocmds = [
       {
         event = [ "FileType" ];
@@ -106,6 +127,16 @@ let
     filetree = {
       neo-tree = {
         enable = true;
+      };
+    };
+
+    tabline.nvimBufferline = {
+      enable = true;
+
+      setupOpts.options = {
+        mode = "buffers";
+        diagnostics = "nvim_lsp";
+        always_show_bufferline = true;
       };
     };
 
