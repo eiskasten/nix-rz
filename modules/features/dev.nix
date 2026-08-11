@@ -46,6 +46,8 @@
         # packing
         p7zip
         unzip
+
+        bc
       ];
 
       virtualisation.podman.enable = true;
