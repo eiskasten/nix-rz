@@ -56,5 +56,26 @@
       virtualisation.libvirtd = {
         enable = true;
       };
+
+      virtualisation.containers.registries.settings = {
+        unqualified-search-registries = [
+          "docker.io"
+          "quay.io"
+        ];
+        registry = [
+          {
+            location = "docker.io";
+          }
+          {
+            location = "quay.io";
+          }
+        ];
+      };
+
+      boot.binfmt = {
+        emulatedSystems = [ "aarch64-linux" ];
+        preferStaticEmulators = true; # required to work with podman
+      };
+
     };
 }
