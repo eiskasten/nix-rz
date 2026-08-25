@@ -126,6 +126,7 @@
         pkgs.lzo
         pkgs.p7zip
         pkgs.rar
+        pkgs.sqlite
         pkgs.zip
 
         # programming languages
