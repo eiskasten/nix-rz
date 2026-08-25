@@ -109,8 +109,13 @@
         pkgs.kubectl
         pkgs.talosctl
         pkgs.k9s
-        pkgs.sops
         pkgs.age
+
+        # cryptography
+        pkgs.libargon2
+        pkgs.openssl
+        pkgs.scrypt
+        pkgs.sops
 
         # file analysis
         # pkgs.binwalk # todo: seems to be broken upstream
