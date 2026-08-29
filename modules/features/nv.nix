@@ -174,6 +174,11 @@ let
 
       nix = {
         enable = true;
+
+        lsp = {
+          enable = true;
+          servers = [ "nixd" ];
+        };
       };
       python = {
         enable = true;
@@ -233,15 +238,35 @@ let
       lspSignature.enable = true;
       trouble.enable = true;
 
-      servers.vscode-json-language-server = {
-        enable = true;
+      servers = {
+        nixd = {
+          enable = true;
 
-        settings = {
-          json = {
-            format = {
-              enable = true;
-              tabSize = 2; # ← change from 8
-              insertSpaces = true;
+          settings = {
+            nixd = {
+              nixpkgs.expr = "import ${inputs.nixpkgs} { }";
+
+              options = {
+                nixos.expr = ''
+                  (import ${inputs.nixpkgs}/nixos {
+                    configuration = {};
+                  }).options
+                '';
+              };
+            };
+          };
+        };
+
+        vscode-json-language-server = {
+          enable = true;
+
+          settings = {
+            json = {
+              format = {
+                enable = true;
+                tabSize = 2; # ← change from 8
+                insertSpaces = true;
+              };
             };
           };
         };
