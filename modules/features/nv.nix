@@ -5,7 +5,6 @@
 }:
 let
   vimSettings = pkgs: {
-
     keymaps = [
       {
         key = "<S-l>";
@@ -246,6 +245,7 @@ let
             nixd = {
               nixpkgs.expr = "import ${inputs.nixpkgs} { }";
 
+              formatting.command = [ "${pkgs.nixfmt}/bin/nixfmt" ];
               options = {
                 nixos.expr = ''
                   (import ${inputs.nixpkgs}/nixos {
@@ -306,13 +306,11 @@ let
             theme.transparent = true;
             theme.name = "dracula";
             theme.style = "dark";
-
           };
         }
       ];
     };
 in
-
 {
   flake.nixosModules.nvModule =
     { pkgs, ... }:
