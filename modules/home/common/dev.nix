@@ -131,6 +131,10 @@
 
         # programming languages
         pkgs.go
+
+        # json handling
+        pkgs.jq
+        pkgs.yq
       ];
     };
 
