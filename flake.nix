@@ -44,6 +44,11 @@
       url = "github:musnix/musnix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # the latest release (1.8.0) fucks up during the device initialization, using master here
+    libnfc = {
+      url = "github:nfc-tools/libnfc";
+      flake = false;
+    };
 
     stylix = {
       url = "github:nix-community/stylix/master";

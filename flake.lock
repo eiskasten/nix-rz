@@ -252,6 +252,22 @@
         "type": "github"
       }
     },
+    "libnfc": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1741182441,
+        "narHash": "sha256-E4wNr23rKDZs9N4ry4avTUfJ+XnxkfDmxq3SwAMY76U=",
+        "owner": "nfc-tools",
+        "repo": "libnfc",
+        "rev": "3fa0751ad58fb0053d3de2e61bbbd4066259104c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nfc-tools",
+        "repo": "libnfc",
+        "type": "github"
+      }
+    },
     "mnw": {
       "locked": {
         "lastModified": 1780772958,
@@ -372,6 +388,7 @@
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
+        "libnfc": "libnfc",
         "musnix": "musnix",
         "nixpkgs": "nixpkgs",
         "nvf": "nvf",
