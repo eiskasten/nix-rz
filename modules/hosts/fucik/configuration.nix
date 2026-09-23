@@ -31,6 +31,7 @@
         self.nixosModules.audioWorkstationModule
         self.nixosModules.securityModule
         self.nixosModules.sopsModule
+        self.nixosModules.steamModule
         self.nixosModules.nfcModule
         self.nixosModules.localeModule
         inputs.stylix.nixosModules.stylix
