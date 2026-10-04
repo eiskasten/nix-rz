@@ -9,7 +9,7 @@
         plugins = [
         ];
 
-        modes = [
+        settings.modes = [
           "drun"
           "run"
           "combi"
