@@ -27,6 +27,7 @@
         self.nixosModules.multimediaModule
         self.nixosModules.networkModule
         self.nixosModules.brucknerModule
+        self.nixosModules.powerModule
         self.nixosModules.printModule
         self.nixosModules.audioWorkstationModule
         self.nixosModules.securityModule
