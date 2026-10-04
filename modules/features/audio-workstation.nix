@@ -68,7 +68,8 @@
         "usbcore.autosuspend=-1" # Prevent USB audio interface sleep
       ];
 
-      powerManagement.cpuFreqGovernor = "performance";
+      # i don't want this by default, no reason to get annoyed by my fans all the time
+      # powerManagement.cpuFreqGovernor = "performance";
 
       # GameMode can elevate priorities for real-time audio applications
       programs.gamemode.enable = true;
