@@ -10,7 +10,7 @@
         pkgs.zathura
 
         pkgs.asciidoctor-with-extensions
-        pkgs.libreoffice-fresh
+        pkgs.libreoffice
         pkgs.typst
       ];
 
