@@ -107,6 +107,7 @@
 
         # infrastructure
         pkgs.kubectl
+        pkgs.kubectl-node-shell
         pkgs.talosctl
         pkgs.k9s
         pkgs.age
