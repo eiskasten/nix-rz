@@ -30,6 +30,7 @@
         self.homeModules.firefox
         self.homeModules.multimedia
         self.homeModules.office
+        self.homeModules.emacs
 
         self.homeModules.sway
         self.homeModules.waybar
