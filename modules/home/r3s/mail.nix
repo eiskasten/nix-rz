@@ -155,7 +155,43 @@
           signByDefault = true;
           key = "4EF3ABE048F0F9104B2EE99E1655AA01E42A9CBC";
         };
-      };
+      }
+
+      ;
+      accounts.email.accounts.mailboxorg =
+        let
+          email =
+            builtins.replaceStrings [ "fuckyouaibot" ] [ "" ]
+              "rfuckyouaibotifuckyouaibotcfuckyouaitbotshfuckyouaibotafuckyouaibotrfuckyouaibotdfuckyouaibotsfuckyouaibottfuckyouaibotofuckyouaibotefuckyouaibotcfuckyouaibotkfuckyouaibotlfuckyouaibot@fuckyouaibotmfuckyouaibotafuckyouaibotlfuckyouaibotbfuckyouaibotofuckyouaibotxfuckyouaibot.fuckyouaibotofuckyouaibotrfuckyouaibotg";
+        in
+        {
+          aerc = {
+            enable = true;
+          };
+          address = email;
+          realName = "Richard Stöckl";
+          userName = email;
+          passwordCommand = "pass web/mailbox.org | head -n 1";
+          imap = {
+            host = "imap.mailbox.org";
+            port = 993;
+            tls.enable = true;
+            tls.useStartTls = false;
+          };
+          smtp = {
+            host = "smtp.mailbox.org";
+            port = 465;
+            authentication = "plain";
+            tls.enable = true;
+            tls.useStartTls = false;
+          };
+          mbsync = {
+            enable = true;
+            create = "both";
+            expunge = "both";
+            patterns = [ "*" ];
+          };
+        };
 
       programs.neomutt = {
         enable = true;
