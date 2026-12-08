@@ -99,7 +99,7 @@ let
           owner = "martineausimon";
           repo = "nvim-lilypond-suite";
           rev = "master";
-          hash = "sha256-/O2rUPjjcKFl44azZ0SJxzOO9mP5bp3VA+Hgt2/Hxu8=";
+          hash = "sha256-zrm2ThlFVAknmNx7BLFS3XQiU5wAxBs97RwhbhG7xek=";
         };
 
         nvimRequireCheck = false;
@@ -169,6 +169,9 @@ let
       };
       elixir = {
         enable = true;
+
+        elixir-tools.enable = true;
+        format.enable = true;
       };
 
       nix = {
