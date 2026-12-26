@@ -48,6 +48,8 @@
         unzip
 
         bc
+
+        usbutils
       ];
 
       programs.virt-manager.enable = true;
